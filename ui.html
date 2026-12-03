@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Quasar Keys</title>
+<style>
+:root{--panel:rgba(20,12,32,.55);--line:rgba(255,255,255,.1);--ivory:#f3ead7;--dim:#b3a8c2;--gold:#ffb257;--rose:#e8627c;--teal:#4fe0c4}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{color:var(--ivory);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+#bh{position:fixed;inset:0;z-index:0}
+.app{position:relative;z-index:1;height:100vh;display:grid;grid-template:48px 1fr/270px 1fr;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+h1,h2{font-family:Georgia,serif;font-weight:400}
+.bar{grid-column:1/3;display:flex;align-items:center;gap:14px;padding:0 14px 0 20px;background:rgba(8,4,14,.45);backdrop-filter:blur(14px)}
+.logo{font:22px Georgia,serif}.sp{flex:1}#status{color:var(--dim)}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 0;transition:.15s}
+button:hover{border-color:var(--gold)}button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#pwr{padding:6px 20px;border-radius:20px;font-weight:600}
+#pwr.on{background:var(--teal);color:#0d2a25;border-color:var(--teal);box-shadow:0 0 22px #4fe0c488}
+.wb{width:32px;padding:3px 0;border:0}.wb:hover{background:rgba(255,255,255,.12)}
+aside{background:var(--panel);backdrop-filter:blur(16px);border-right:1px solid var(--line);padding:6px 16px 20px;overflow:auto}
+h2{font-size:15px;font-style:italic;color:var(--dim);margin:18px 0 8px}
+.roots{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.roots button.on{background:var(--rose);border-color:var(--rose);color:#20101a;font-weight:600}
+.list button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:7px 10px;margin-bottom:4px}
+.list button.on{background:rgba(255,178,87,.16);border-color:var(--gold)}
+.strip{display:flex;gap:2px}.strip i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2)}.strip i.on{background:var(--gold)}
+.lay{display:flex;gap:4px;margin-bottom:4px}.lay button:first-child{flex:1;display:block;text-align:left;padding:6px 10px}
+.lay small{display:block;color:var(--dim)}.lay .x{width:30px;color:var(--dim)}
+.save{display:flex;gap:6px}.save input{flex:1;min-width:0;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:8px;color:inherit;padding:6px 10px;font:inherit}
+.save button{padding:6px 12px}.empty{color:var(--dim);font-size:13px;margin-bottom:8px}
+main{padding:18px 26px;overflow:auto;display:flex;flex-direction:column;gap:18px}
+main h2{font-size:26px;font-style:normal;color:var(--ivory);margin:0}
+.shape{display:flex;gap:8px;align-items:center}.shape span{color:var(--dim);margin-right:6px}
+.shape button{width:44px;height:44px;border-radius:50%;padding:0;font-size:12px}
+.shape button.on{background:var(--gold);border-color:var(--gold);color:#2a1a05;font-weight:600}
+#piano{position:relative;height:200px;flex:none;background:rgba(6,3,12,.5);backdrop-filter:blur(8px);border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.k{position:absolute;top:0;text-align:center;user-select:none;cursor:pointer;transition:background .08s}
+.w{height:100%;background:rgba(150,140,165,.85);border-right:1px solid #120c1a;color:#2b2236;padding-top:120px}
+.w.in{background:var(--ivory);box-shadow:inset 0 -8px 0 var(--gold)}.w.in.root{box-shadow:inset 0 -8px 0 var(--rose)}
+.b{height:62%;z-index:2;background:#2b2236;border-radius:0 0 5px 5px;color:#8f8699;padding-top:66px}
+.b.in{background:#4a3560;box-shadow:inset 0 -6px 0 var(--gold);color:var(--ivory)}.b.in.root{box-shadow:inset 0 -6px 0 var(--rose)}
+.k i{font-style:normal;font-size:11px;display:block}
+.k b{font-size:12px;display:inline-block;min-width:18px;border-radius:4px;background:#2b2236;color:var(--ivory);margin-bottom:4px}
+.b b{background:#120c1a}.k.on{background:var(--teal)!important;color:#0d2a25}
+.kbd{display:flex;flex-direction:column;gap:7px;align-items:center}
+.row{display:flex;gap:7px}.row:nth-child(2){margin-left:34px}.row:nth-child(3){margin-left:52px}.row:nth-child(4){margin-left:84px}
+.cap{width:56px;height:56px;border-radius:10px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);text-align:center;padding-top:5px;cursor:pointer;transition:.08s}
+.cap strong{display:block;font-size:17px;text-transform:uppercase}.cap small{color:var(--dim);font-size:11px}
+.cap.in{border-color:rgba(255,178,87,.7)}.cap.root{border-color:var(--rose)}.cap.off{opacity:.3}
+.cap.on{background:var(--teal);color:#0d2a25;transform:translateY(2px)}.cap.on small{color:#0d2a25}
+.opts{display:flex;gap:26px;align-items:center;flex-wrap:wrap;color:var(--dim)}
+.opts label{display:flex;gap:8px;align-items:center;cursor:pointer}input[type=range]{accent-color:var(--gold);width:180px}
+.hint{color:var(--dim);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.logo{background:linear-gradient(90deg,#ffe3b0,#ffb257 45%,#e8627c);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:25px;letter-spacing:.5px}
+.bar,aside{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+main h2{background:linear-gradient(90deg,#fff,#ffd9a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#piano{box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,178,87,.14)}
+.w.in{background:linear-gradient(#fffaf0,#f3ead7)}
+.cap{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02));box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.16)}
+.cap:hover{border-color:var(--gold);transform:translateY(-1px)}
+.cap.sel{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal),0 0 26px #4fe0c488;animation:pl 1s infinite alternate}
+@keyframes pl{to{box-shadow:0 0 0 2px var(--teal),0 0 40px #4fe0c4dd}}
+.cap.ov::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.edrow{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--dim);min-height:34px}
+.edrow button{padding:5px 14px}#edbtns{display:flex;gap:8px}
+@media (prefers-reduced-motion:reduce){.cap.sel{animation:none}}
+*{scrollbar-width:thin;scrollbar-color:rgba(255,178,87,.5) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-corner,::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(255,200,120,.6),rgba(232,98,124,.6));border-radius:8px;border:2px solid transparent;background-clip:padding-box;box-shadow:0 0 10px rgba(255,178,87,.55)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffd08a,#f0728c);background-clip:padding-box;border:2px solid transparent}
+main,aside{overflow-x:hidden}
+body{-webkit-font-smoothing:antialiased;user-select:none}input{user-select:text}
+::selection{background:rgba(255,178,87,.35)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:rgba(255,255,255,.16)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--gold);border:0;box-shadow:0 0 12px var(--gold)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6b5f7d;margin-right:8px}.dot.on{background:var(--teal);box-shadow:0 0 10px var(--teal)}
+@media (max-width:1180px){.cap{width:46px;height:50px}.cap strong{font-size:15px}.cap small{font-size:9px}.row{gap:5px}.row:nth-child(2){margin-left:26px}.row:nth-child(3){margin-left:40px}.row:nth-child(4){margin-left:64px}}
+.st{width:30px;padding:3px 0}#tv{min-width:62px;text-align:center;color:var(--ivory);cursor:pointer}
+</style></head><body>
+<canvas id="bh"></canvas>
+<div class="app">
+ <header class="bar pywebview-drag-region"><span class="logo">Quasar Keys</span><span id="status"></span><span class="sp"></span>
+  <button id="pwr">Engine off</button><button class="wb" onclick="pywebview.api.minimize()" aria-label="Minimize">&#8211;</button><button class="wb" onclick="pywebview.api.close()" aria-label="Close">&#10005;</button></header>
+ <aside>
+  <h2>Loadouts</h2><div id="lays"></div>
+  <div class="save"><input id="ln" maxlength="24" placeholder="Name this loadout"><button id="sv">Save</button></div>
+  <h2>Root note</h2><div class="roots" id="roots"></div>
+  <h2>Scale</h2><div class="list" id="scales"></div>
+ </aside>
+ <main>
+  <h2 id="title"></h2>
+  <div class="shape" id="shape"></div>
+  <div id="piano"></div>
+  <div class="kbd" id="kbd"></div>
+  <div class="edrow"><span id="edhint"></span><span id="edbtns"><button onclick="ed(-1)">Mute key</button><button onclick="ed(null)">Reset key</button></span><button onclick="call('reset_keys')">Reset all keys</button></div>
+  <div class="opts"><label>Transpose <button class="st" onclick="call('set_transpose',S.transpose-1)" aria-label="Down one semitone">&#8722;</button><b id="tv" title="Click to reset to 0"  onclick="call('set_transpose',0)"></b><button class="st" onclick="call('set_transpose',S.transpose+1)" aria-label="Up one semitone">+</button></label><label>Lowest note <input type="range" id="start" min="0" max="14"><b id="lo" style="color:var(--ivory)"></b></label>
+   <label><input type="checkbox" id="tap"> Tap notes (best for fast playing)</label><label><input type="checkbox" id="snd"> Play sound in the app</label></div>
+  <p class="hint">Keys change only while Roblox is the active window. F8 turns the engine on or off from anywhere, and F6 / F7 transpose down / up. With this window focused, keys make sound here and nothing is sent.</p>
+ </main>
+</div>
+<script>
+const N=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"],ROWS=["1234567890","qwertyuiop","asdfghjkl","zxcvbnm"];
+const nm=m=>N[m%12]+(Math.floor(m/12)-1),$=s=>document.querySelector(s);
+let S,ac,sel=null;
+function pick(c){sel=sel==c?null:c;const e=S.map.find(x=>x[0]==c);if(e){tone(e[1]);burst(e[1])}draw()}
+function sync(){call("state")}
+function hit(m){tone(m);burst(m);if(sel){const c=sel;sel=null;call("set_key",c,m)}}
+function ed(v){const c=sel;sel=null;call("set_key",c,v)}
+addEventListener("keydown",e=>{if(!sel)return;if(e.key=="Escape"){sel=null;draw();return}
+ if(["Shift","Control","Alt","Meta","CapsLock","Tab"].includes(e.key))return;e.preventDefault();
+ const k=Object.keys(S.vp).find(m=>S.vp[m]===e.key);
+ if(k===undefined){$("#edhint").textContent="That key isn't on the piano. Try a letter, number, or a shifted symbol like %.";return}
+ const c=sel,m=+k;sel=null;tone(m);burst(m);call("set_key",c,m)});
+
+const call=async(f,...a)=>{S=await pywebview.api[f](...a);draw()};
+function tone(m){if(!ac)ac=new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+ o.type="triangle";o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+1.2);
+ o.connect(g).connect(ac.destination);o.start();o.stop(t+1.2)}
+function pk(m,d){document.querySelectorAll(`[data-m="${m}"]`).forEach(e=>e.classList.toggle("on",!!d));if(d){burst(m);if(S&&S.sound)tone(m)}}
+function eng(on){S.on=!!on;head()}
+function head(){const b=$("#pwr");b.classList.toggle("on",S.on);b.textContent=S.on?"Engine on":"Engine off";
+ $("#status").innerHTML='<span class="dot'+(S.on?' on':'')+'"></span>'+(S.on?"Remapping in Roblox":"Press F8 to start")}
+function draw(){
+ $("#title").textContent=N[S.root]+" "+S.scale+(S.transpose?" · "+(S.transpose>0?"+":"")+S.transpose+" st":"");
+ $("#roots").innerHTML=N.map((n,i)=>`<button class="${i==S.root?"on":""}" onclick="call('set_root',${i})">${n}</button>`).join("");
+ $("#scales").innerHTML=Object.keys(S.scales).map(n=>`<button class="${n==S.scale?"on":""}" data-n="${n}">${n}<span class="strip">${[...Array(12).keys()].map(i=>`<i class="${S.scales[n].includes(i)?"on":""}"></i>`).join("")}</span></button>`).join("");
+ $("#scales").querySelectorAll("button").forEach(b=>b.onclick=()=>call("set_scale",b.dataset.n));
+ const L=$("#lays");L.innerHTML="";const names=Object.keys(S.layouts);
+ if(!names.length)L.innerHTML='<p class="empty">Save your scale and key edits as a loadout, then switch back in one click.</p>';
+ names.forEach(n=>{const l=S.layouts[n],d=document.createElement("div"),a=document.createElement("button"),x=document.createElement("button");
+  d.className="lay";a.innerHTML="<span></span><small></small>";a.children[0].textContent=n;a.children[1].textContent=N[l.root]+" "+l.scale;
+  if(l.root==S.root&&l.start==S.start&&JSON.stringify(l.intervals)==JSON.stringify(S.intervals))a.classList.add("on");
+  x.className="x";x.textContent="✕";x.title="Delete loadout";a.onclick=()=>call("load_layout",n);x.onclick=()=>call("delete_layout",n);d.append(a,x);L.append(d)});
+ $("#shape").innerHTML="<span>Notes in scale</span>"+[...Array(12).keys()].map(i=>`<button class="${S.intervals.includes(i)?"on":""}" onclick="call('flip',${i})">${N[(S.root+i)%12]}</button>`).join("");
+ const inS=new Set(S.notes),mp=new Map(S.map.map(x=>[x[1],x[0]]));let wi=0,h="";const w=100/36;
+ for(let m=36;m<=96;m++){const pc=m%12,white=[0,2,4,5,7,9,11].includes(pc),c=`k ${white?"w":"b"}${inS.has(m)?" in":""}${pc==S.eroot?" root":""}`;
+  const st=white?`left:${wi*w}%;width:${w}%`:`left:${wi*w-w*.3}%;width:${w*.6}%`;if(white)wi++;
+  h+=`<div class="${c}" style="${st}" data-m="${m}" onmousedown="hit(${m})">${mp.has(m)?`<b>${mp.get(m).toUpperCase()}</b>`:""}<i>${S.vp[m]}</i></div>`}
+ $("#piano").innerHTML=h;
+ $("#kbd").innerHTML=ROWS.map(r=>`<div class="row">${[...r].map(c=>{const e=S.map.find(x=>x[0]==c),m=e&&e[1];
+  return `<div class="cap ${e?"in":"off"}${e&&m%12==S.eroot?" root":""}${S.over.includes(c)?" ov":""}${sel==c?" sel":""}" ${e?`data-m="${m}"`:""} onmousedown="pick('${c}')"><strong>${c}</strong><small>${e?S.vp[m]+" · "+nm(m):"muted"}</small></div>`}).join("")}</div>`).join("");
+ $("#edhint").textContent=sel?"Press the key you want "+sel.toUpperCase()+" to play (like %), or click it on the piano. Esc cancels.":"Click any key below, then press the key it should play.";$("#edbtns").style.visibility=sel?"visible":"hidden";
+ const s=$("#start");s.max=Math.max(0,S.nn-1);s.value=S.start;s.onchange=()=>call("set_start",s.value);
+ pywebview.api.capture(!!sel);$("#tv").textContent=(S.transpose>0?"+":"")+S.transpose+" st";$("#lo").textContent=nm(S.low);$("#tap").checked=S.tap;$("#tap").onchange=e=>call("opt","tap",e.target.checked);$("#snd").checked=S.sound;$("#snd").onchange=e=>call("opt","sound",e.target.checked);head()}
+const save=()=>{const v=$("#ln").value.trim();if(v){call("save_layout",v);$("#ln").value=""}};
+$("#sv").onclick=save;$("#ln").onkeydown=e=>{if(e.key=="Enter")save()};$("#pwr").onclick=()=>call("toggle");
+window.addEventListener("pywebviewready",()=>call("state"));
+
+addEventListener("contextmenu",e=>e.preventDefault());
+/* ---- cosmos ---- */
+const cv=$("#bh"),g=cv.getContext("2d"),TAU=6.2832,rnd=Math.random;let W,H,mx=0,my=0,pulse=0;
+const mk=(n,f)=>[...Array(n)].map(f);
+const stars=mk(320,()=>{const z=rnd()*.8+.2,h=[210,40,330,190][rnd()*4|0];return{x:rnd(),y:rnd(),z,c:`hsl(${h},70%,85%)`}});
+const neb=[];
+const holes=[{x:.66,y:.44,R:.12,z:1,tilt:-.32,n:1500,sp:1,main:1},{x:.1,y:.8,R:.035,z:.4,tilt:.4,n:350,sp:1.6},{x:.92,y:.1,R:.03,z:.3,tilt:-.6,n:300,sp:1.8}]
+ .map(h=>(h.p=mk(h.n,()=>({a:rnd()*TAU,r:1.2+Math.pow(rnd(),1.6)*2.8})),h));
+const gals=[{x:.28,y:.2,s:.13,tilt:.5,z:.5,h:260},{x:.86,y:.76,s:.1,tilt:-.4,z:.35,h:190},{x:.45,y:.88,s:.07,tilt:.9,z:.25,h:330}]
+ .map(q=>(q.p=mk(650,()=>{const t=Math.pow(rnd(),.7);return{t,arm:rnd()<.5?0:Math.PI,j:(rnd()-.5)*.5*(1-t*.5),c:`hsl(${q.h+t*60},80%,${78-t*20}%)`}}),q));
+const quas=[{x:.38,y:.5,a:-.7,L:.17,z:.45,h:200},{x:.97,y:.45,a:1.2,L:.14,z:.3,h:280},{x:.06,y:.12,a:.4,L:.15,z:.35,h:170}];
+const fl=[],sh=[];
+const bl=document.createElement("canvas"),bg=bl.getContext("2d");
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;bl.width=Math.max(1,W/8|0);bl.height=Math.max(1,H/8|0)}size();addEventListener("resize",size);
+addEventListener("mousemove",e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5});
+function burst(m){pulse=Math.min(1.5,pulse+.7);for(let i=0;i<10;i++)fl.push({a:rnd()*TAU,r:3.6+rnd()*.8,l:1,h:(m%12)*30})}
+function dot(x,y,c,al,z){g.globalAlpha=al;g.fillStyle=c;g.fillRect(x,y,z,z)}
+const col=r=>r<1.8?"#fff3d6":r<2.5?"#ffb257":r<3.3?"#e8627c":"#8a5cd0";
+function galaxy(q,t){const cx=W*q.x-mx*60*q.z,cy=H*q.y-my*40*q.z,S=Math.min(W,H)*q.s,ct=Math.cos(q.tilt),st=Math.sin(q.tilt);
+ g.globalCompositeOperation="source-over";const gl=g.createRadialGradient(cx,cy,0,cx,cy,S*.6);gl.addColorStop(0,"rgba(255,225,180,.4)");gl.addColorStop(1,"rgba(255,225,180,0)");g.globalAlpha=1;g.fillStyle=gl;g.fillRect(cx-S,cy-S,S*2,S*2);
+ g.globalCompositeOperation="lighter";
+ for(const p of q.p){const a=p.arm+p.t*5.5+p.j+t*.00012/(.25+p.t),x=Math.cos(a)*p.t*S,y=Math.sin(a)*p.t*S*.4;dot(cx+x*ct-y*st,cy+x*st+y*ct,p.c,.55,1.4)}}
+function quasar(q,t){const cx=W*q.x-mx*55*q.z,cy=H*q.y-my*38*q.z,L=Math.min(W,H)*q.L,f=.75+.25*Math.sin(t/300+q.x*20)+.1*Math.sin(t/97+q.y*9);
+ g.globalCompositeOperation="lighter";
+ for(const d of[1,-1]){const ex=cx+Math.cos(q.a)*L*d,ey=cy+Math.sin(q.a)*L*d,gr=g.createLinearGradient(cx,cy,ex,ey);
+  gr.addColorStop(0,`hsla(${q.h},100%,85%,${.9*f})`);gr.addColorStop(1,`hsla(${q.h},100%,60%,0)`);
+  g.globalAlpha=1;g.strokeStyle=gr;g.lineWidth=2.2;g.beginPath();g.moveTo(cx,cy);g.lineTo(ex,ey);g.stroke();
+  for(let i=0;i<5;i++){const u=(t/2500+i/5+q.x)%1;dot(cx+(ex-cx)*u,cy+(ey-cy)*u,`hsl(${q.h},100%,85%)`,(1-u)*.9,2)}}
+ const r=Math.min(W,H)*.05*f,gl=g.createRadialGradient(cx,cy,0,cx,cy,r);
+ gl.addColorStop(0,"rgba(255,255,255,.95)");gl.addColorStop(.15,`hsla(${q.h},100%,80%,.5)`);gl.addColorStop(1,`hsla(${q.h},100%,60%,0)`);
+ g.globalAlpha=1;g.fillStyle=gl;g.fillRect(cx-r,cy-r,r*2,r*2);
+ g.strokeStyle=`hsla(${q.h},100%,90%,${.5*f})`;g.lineWidth=1;g.beginPath();g.moveTo(cx-r*1.2,cy);g.lineTo(cx+r*1.2,cy);g.moveTo(cx,cy-r*1.2);g.lineTo(cx,cy+r*1.2);g.stroke()}
+function hole(h){const R=Math.min(W,H)*h.R,cx=W*h.x-mx*50*h.z,cy=H*h.y-my*36*h.z,ct=Math.cos(h.tilt),st=Math.sin(h.tilt),sp=1+pulse*2.2*h.z;
+ const P=(a,r)=>{const x=Math.cos(a)*r*R,y=Math.sin(a)*r*R*.26;return[cx+x*ct-y*st,cy+x*st+y*ct]};
+ g.globalCompositeOperation="source-over";g.globalAlpha=1;
+ const gr=g.createRadialGradient(cx,cy,R,cx,cy,R*6);gr.addColorStop(0,"rgba(255,160,60,.42)");gr.addColorStop(.4,"rgba(130,60,190,.18)");gr.addColorStop(1,"rgba(0,0,0,0)");
+ g.fillStyle=gr;g.fillRect(cx-R*6,cy-R*6,R*12,R*12);
+ g.globalCompositeOperation="lighter";
+ for(const p of h.p){p.a+=.0105*h.sp*sp/Math.pow(p.r,1.5);const s=Math.sin(p.a);if(s<0){const d=.55+.45*Math.cos(p.a+h.tilt),[x,y]=P(p.a,p.r),k=1.12+(p.r-1.2)*.1;
+  dot(x,y,col(p.r),d*.8,1.5);dot(cx+Math.cos(p.a)*R*k,cy+s*R*k,col(p.r),d*.55,1.4)}}
+ g.globalCompositeOperation="source-over";g.globalAlpha=1;g.fillStyle="#000";g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();
+ const ring=g.createRadialGradient(cx,cy,R*.96,cx,cy,R*1.35);ring.addColorStop(0,"rgba(255,230,180,.9)");ring.addColorStop(.25,"rgba(255,160,70,.35)");ring.addColorStop(1,"rgba(255,160,70,0)");
+ g.fillStyle=ring;g.beginPath();g.arc(cx,cy,R*1.35,0,TAU);g.arc(cx,cy,R*.97,0,TAU,true);g.fill("evenodd");
+ g.globalCompositeOperation="lighter";
+ for(const p of h.p)if(Math.sin(p.a)>=0){const[x,y]=P(p.a,p.r);dot(x,y,col(p.r),.55+.45*Math.cos(p.a+h.tilt),1.7)}
+ if(h.main)for(let i=fl.length-1;i>=0;i--){const f=fl[i];f.a+=.05*sp;f.r-=.025;f.l-=.012;if(f.l<=0||f.r<1){fl.splice(i,1);continue}const[x,y]=P(f.a,f.r);dot(x,y,`hsl(${f.h+20},100%,75%)`,f.l,3)}}
+function frame(t){
+ g.globalCompositeOperation="source-over";g.globalAlpha=1;g.clearRect(0,0,W,H);
+ for(const n of neb){const x=W*n[0]+Math.sin(t/9000+n[0]*9)*40-mx*30,y=H*n[1]+Math.cos(t/11000+n[1]*9)*30-my*20,r=Math.min(W,H)*n[2],gr=g.createRadialGradient(x,y,0,x,y,r);
+  gr.addColorStop(0,`rgba(${n[3]},.16)`);gr.addColorStop(1,`rgba(${n[3]},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
+ for(const s of stars)dot((s.x*W-mx*70*s.z+W)%W,(s.y*H-my*70*s.z+H)%H,s.c,.2+.5*s.z*Math.abs(Math.sin(t/1400+s.x*30)),s.z*1.7);
+ gals.forEach(q=>galaxy(q,t));quas.forEach(q=>quasar(q,t));pulse*=.96;holes.forEach(hole);
+ g.globalCompositeOperation="lighter";if(rnd()<.004)sh.push({x:rnd()*W,y:rnd()*H*.5,vx:9+rnd()*6,vy:3+rnd()*3,l:1});
+ for(let i=sh.length-1;i>=0;i--){const q=sh[i];q.x+=q.vx;q.y+=q.vy;q.l-=.02;if(q.l<=0){sh.splice(i,1);continue}
+  g.globalAlpha=q.l;g.strokeStyle="#fff";g.lineWidth=1.5;g.beginPath();g.moveTo(q.x,q.y);g.lineTo(q.x-q.vx*7,q.y-q.vy*7);g.stroke()}
+ bg.clearRect(0,0,bl.width,bl.height);bg.drawImage(cv,0,0,bl.width,bl.height);
+ g.globalCompositeOperation="lighter";g.globalAlpha=.55;g.drawImage(bl,0,0,W,H);   // soft bloom
+ g.globalAlpha=1;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
